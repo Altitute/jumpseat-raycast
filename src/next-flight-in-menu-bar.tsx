@@ -189,10 +189,10 @@ function OtherFlights({
   selected,
 }: {
   flights: MenuBarFlight[];
-  selected: MenuBarFlight | null;
+  selected: MenuBarFlight;
 }) {
   const remaining = flights.filter(
-    (flight) => flight.flight.id !== selected?.flight.id,
+    (flight) => flight.flight.id !== selected.flight.id,
   );
   const recentlyArrived = remaining
     .filter(isArrivedFlight)
@@ -243,21 +243,19 @@ function MenuActions({
   flight,
   refresh,
 }: {
-  flight: MenuBarFlight | null;
+  flight: MenuBarFlight;
   refresh: () => void;
 }) {
   return (
     <MenuBarExtra.Section>
-      {flight ? (
-        <MenuBarExtra.Item
-          icon={Icon.Clipboard}
-          title="Copy Flight Summary"
-          onAction={async () => {
-            await Clipboard.copy(flightSummary(flight));
-            await showHUD("Copied flight summary");
-          }}
-        />
-      ) : null}
+      <MenuBarExtra.Item
+        icon={Icon.Clipboard}
+        title="Copy Flight Summary"
+        onAction={async () => {
+          await Clipboard.copy(flightSummary(flight));
+          await showHUD("Copied flight summary");
+        }}
+      />
       <MenuBarExtra.Item
         icon={Icon.List}
         title="Open Upcoming Flights"
