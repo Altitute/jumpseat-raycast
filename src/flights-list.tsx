@@ -73,8 +73,8 @@ async function reconnect(revalidate: () => void) {
   }
 }
 
-function statusColor(status: string | null): Color {
-  const normalized = status?.toLowerCase() ?? "";
+function statusColor(status: string): Color {
+  const normalized = status.toLowerCase();
   if (normalized.includes("cancel")) return Color.Red;
   if (normalized.includes("delay") || normalized.includes("late"))
     return Color.Orange;
