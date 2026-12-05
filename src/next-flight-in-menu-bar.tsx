@@ -45,14 +45,8 @@ function route(flight: MenuBarFlight): string {
   return `${airportCode(flight.departureAirport)} → ${airportCode(flight.arrivalAirport)}`;
 }
 
-function joinedDetails(
-  values: Array<string | null | undefined>,
-  fallback = "Not available",
-): string {
-  const present = values
-    .map((value) => value?.trim())
-    .filter((value): value is string => Boolean(value));
-  return present.length > 0 ? present.join(" · ") : fallback;
+function joinedDetails(values: [string, string]): string {
+  return values.map((value) => value.trim()).join(" · ");
 }
 
 function clockTime(value: Date, timeZone: string | undefined): string {
