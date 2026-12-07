@@ -320,12 +320,12 @@ function NextFlightInMenuBarCommand() {
     >
       <FlightDetails flight={selected} now={now} />
       <OtherFlights flights={load.flights} selected={selected} />
-      {load.state === "stale-error" ? (
+      {load.staleError ? (
         <MenuBarExtra.Section>
           <MenuBarExtra.Item
             icon={Icon.Warning}
             title="Could Not Refresh Flights"
-            subtitle={error?.message}
+            subtitle={load.staleError.message}
           />
         </MenuBarExtra.Section>
       ) : null}

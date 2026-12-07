@@ -354,35 +354,46 @@ describe("copied flight summary", () => {
   });
 });
 
-describe("menu-bar empty and error states", () => {
+describe("menu-bar load results", () => {
   const cached = [
     flight("11111111-1111-4111-8111-111111111111", "2026-08-30T12:00:00.000Z"),
   ];
 
-  it("distinguishes empty results from initial errors", () => {
+  it.each([
+    { label: "not loaded", latestFlights: undefined },
+    { label: "empty", latestFlights: [] },
+    { label: "populated", latestFlights: cached },
+  ])(
+    "returns the latest flights without an error ($label)",
+    ({ latestFlights }) => {
+      expect(
+        resolveMenuBarLoadState({
+          latestFlights,
+          lastSuccessfulFlights: undefined,
+          error: undefined,
+        }),
+      ).toEqual({ flights: latestFlights ?? [] });
+    },
+  );
+
+  it("returns no flights on an error without a last successful result", () => {
     expect(
       resolveMenuBarLoadState({
-        latestFlights: [],
-        lastSuccessfulFlights: undefined,
-        error: undefined,
-      }).state,
-    ).toBe("empty");
-    expect(
-      resolveMenuBarLoadState({
-        latestFlights: undefined,
+        latestFlights: cached,
         lastSuccessfulFlights: undefined,
         error: new Error("offline"),
-      }).state,
-    ).toBe("error");
+      }),
+    ).toEqual({ flights: [] });
   });
 
   it("keeps the last successful in-memory result on transient errors", () => {
+    const error = new Error("offline");
     const result = resolveMenuBarLoadState({
       latestFlights: undefined,
       lastSuccessfulFlights: cached,
-      error: new Error("offline"),
+      error,
     });
-    expect(result.state).toBe("stale-error");
+    expect(result.staleError).toBe(error);
     expect(result.flights).toBe(cached);
   });
 });
