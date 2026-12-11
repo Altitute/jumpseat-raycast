@@ -277,8 +277,6 @@ export function menuBarTitle(flight: MenuBarFlight, now = new Date()): string {
   return `${destination(flight)} in ${formatCompactCountdown(effectiveDeparture(flight), now)}`;
 }
 
-type MenuBarLoadState = "loading" | "ready" | "empty" | "stale-error" | "error";
-
 export function resolveMenuBarLoadState({
   latestFlights,
   lastSuccessfulFlights,
@@ -287,14 +285,11 @@ export function resolveMenuBarLoadState({
   latestFlights: MenuBarFlight[] | undefined;
   lastSuccessfulFlights: MenuBarFlight[] | undefined;
   error: Error | undefined;
-}): { state: MenuBarLoadState; flights: MenuBarFlight[] } {
+}): { flights: MenuBarFlight[]; staleError?: Error } {
   if (error) {
     return lastSuccessfulFlights
-      ? { state: "stale-error", flights: lastSuccessfulFlights }
-      : { state: "error", flights: [] };
+      ? { flights: lastSuccessfulFlights, staleError: error }
+      : { flights: [] };
   }
-  if (!latestFlights) return { state: "loading", flights: [] };
-  return latestFlights.length > 0
-    ? { state: "ready", flights: latestFlights }
-    : { state: "empty", flights: [] };
+  return { flights: latestFlights ?? [] };
 }
