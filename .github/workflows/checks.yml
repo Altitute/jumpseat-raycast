@@ -17,7 +17,7 @@ concurrency:
 jobs:
   checks:
     name: Checks
-    runs-on: blacksmith-2vcpu-ubuntu-2404-arm
+    runs-on: depot-ubuntu-24.04-arm
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
