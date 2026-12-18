@@ -80,7 +80,8 @@ export function formatCompactDuration(milliseconds: number): string {
   return minutes === 0 ? `${hours}h` : `${hours}h ${minutes}m`;
 }
 
-export function formatProgressBar(fraction: number, width = 10): string {
+export function formatProgressBar(fraction: number): string {
+  const width = 10;
   const filled = Math.round(Math.min(Math.max(fraction, 0), 1) * width);
   return "▰".repeat(filled) + "▱".repeat(width - filled);
 }
