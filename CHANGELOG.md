@@ -1,8 +1,12 @@
 # Changelog
 
-## [Past Flights and In-Flight Progress] - {PR_MERGE_DATE}
+## [Sign-in Retry Fix] - {PR_MERGE_DATE}
 
-- Stop repeated sign-in requests after cancellation or failure. Signed-out menu bar refreshes now wait for you to open Jumpseat.
+- If sign-in fails or you cancel, choose Try Again when you’re ready. Jumpseat no longer retries on its own.
+- The menu bar refreshes existing connections in the background. If you’re signed out, open Upcoming Flights to reconnect.
+
+## [Past Flights and In-Flight Progress] - 2026-11-15
+
 - Switch Upcoming Flights to Past to browse the flights you have taken, newest first. Existing connections are asked to reconnect once to allow it.
 - While you are airborne, the menu bar counts down to arrival and shows the flight's progress, takeoff time and arrival in your own time zone.
 - Show the baggage belt in the menu bar while taxiing in.
