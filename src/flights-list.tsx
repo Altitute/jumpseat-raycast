@@ -44,7 +44,7 @@ import {
   formatTime,
   privateNotesMarkdown,
 } from "./format";
-import { reconnectJumpseat } from "./oauth";
+import { reconnectJumpseat, startJumpseatCommand } from "./oauth";
 import { buildRouteMapUrl } from "./route-map";
 
 export interface FlightListEntry extends UpcomingFlight {
@@ -62,6 +62,15 @@ interface FlightsListProps {
   kind: FlightsListKind;
   searchBarAccessory?: List.Props["searchBarAccessory"];
   pagination?: List.Props["pagination"];
+}
+
+async function retrySignIn(revalidate: () => void) {
+  try {
+    await startJumpseatCommand();
+    revalidate();
+  } catch (error) {
+    await showFailureToast(error, { title: "Could Not Sign In to Jumpseat" });
+  }
 }
 
 async function reconnect(revalidate: () => void) {
@@ -362,7 +371,11 @@ export function FlightsList({
               <Action
                 title="Try Again"
                 icon={Icon.ArrowClockwise}
-                onAction={revalidate}
+                onAction={
+                  error instanceof JumpseatApiError && error.status === 401
+                    ? () => retrySignIn(revalidate)
+                    : revalidate
+                }
               />
               <Action
                 title="Open Extension Preferences"

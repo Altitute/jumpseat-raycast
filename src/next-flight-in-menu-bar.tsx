@@ -7,7 +7,7 @@ import {
   openExtensionPreferences,
   showHUD,
 } from "@raycast/api";
-import { useCachedPromise, usePromise, withAccessToken } from "@raycast/utils";
+import { useCachedPromise, usePromise } from "@raycast/utils";
 import { useRef, useState } from "react";
 import { flightAirline, flightAirlineName } from "./airline-brand";
 import { JumpseatApiError } from "./api";
@@ -33,7 +33,7 @@ import {
   resolveMenuBarLoadState,
   selectMenuBarFlight,
 } from "./menu-bar-flight";
-import { getJumpseatAccessToken, jumpseatOAuthClient } from "./oauth";
+import { withJumpseatAuthorization } from "./command-authorization";
 import { fetchMenuBarFlights } from "./menu-bar-data";
 import {
   cachedWhiteAirlineLogos,
@@ -334,7 +334,4 @@ function NextFlightInMenuBarCommand() {
   );
 }
 
-export default withAccessToken({
-  authorize: getJumpseatAccessToken,
-  client: jumpseatOAuthClient,
-})(NextFlightInMenuBarCommand);
+export default withJumpseatAuthorization(NextFlightInMenuBarCommand);
