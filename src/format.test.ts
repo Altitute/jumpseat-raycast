@@ -59,7 +59,7 @@ describe("in-flight duration and progress formatting", () => {
     expect(formatProgressBar(0)).toBe("▱▱▱▱▱▱▱▱▱▱");
     expect(formatProgressBar(0.62)).toBe("▰▰▰▰▰▰▱▱▱▱");
     expect(formatProgressBar(1.4)).toBe("▰▰▰▰▰▰▰▰▰▰");
-    expect(formatProgressBar(-1, 4)).toBe("▱▱▱▱");
+    expect(formatProgressBar(-1)).toBe("▱▱▱▱▱▱▱▱▱▱");
   });
 });
 import type { UpcomingFlight } from "./api";
