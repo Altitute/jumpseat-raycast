@@ -84,7 +84,7 @@ export function legacyJumpseatConfigurationId(): string {
 
 export function trustedOAuthOrigins(
   configuration: JumpseatConfiguration,
-  env: ConfigurationEnvironment = process.env,
+  env: ConfigurationEnvironment,
 ): Set<string> {
   const origins = new Set([PRODUCTION_AUTH_URL, configuration.authBaseUrl]);
   for (const value of (env.JUMPSEAT_TRUSTED_AUTH_ORIGINS ?? "").split(",")) {
@@ -97,7 +97,7 @@ export function trustedOAuthOrigins(
 function isTrustedOAuthIssuer(
   issuer: string | undefined,
   configuration: JumpseatConfiguration,
-  env: ConfigurationEnvironment = process.env,
+  env: ConfigurationEnvironment,
 ): issuer is string {
   return (
     issuer !== undefined &&
